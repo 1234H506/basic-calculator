@@ -1,0 +1,4 @@
+# Git history is not needed inside the image
+.git
+# Source code and tests are already compiled in the jar
+src
