@@ -56,4 +56,10 @@ public class CalculatorTest {
         Calculator calculator = new Calculator();
         assertThrows(ArithmeticException.class, () -> calculator.divide(10, 0));
     }
+    @Test
+    void powerTest() {
+        Calculator calculator = new Calculator();
+        double result = calculator.power(2, 5);
+        assertEquals(32, result);
+    }
 }
