@@ -35,6 +35,9 @@ public class Main {
                     case '*':
                         System.out.printf("The result of the multiplication was %.2f%n", calculator.multiply(num1, num2));
                         break;
+                    case '^':
+                        System.out.printf("The result of the power calculation was %.2f%n", calculator.power(num1, num2));
+                        break;
                     default:
                         System.err.println("Error: invalid operation.");
                         break;
