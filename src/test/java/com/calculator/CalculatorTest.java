@@ -62,4 +62,17 @@ public class CalculatorTest {
         double result = calculator.power(2, 5);
         assertEquals(32, result);
     }
+
+    @Test
+    void squareRoot_returns07_roots_of_49() {
+        Calculator calculator = new Calculator();
+        double result = calculator.squareRoot(49);
+        assertEquals(7, result);
+    }
+
+    @Test
+    void squareRoot_throwsArithmeticException_rootsLessThanZero() {
+        Calculator calculator = new Calculator();
+        assertThrows(ArithmeticException.class, () -> calculator.squareRoot(-74));
+    }
 }
