@@ -23,11 +23,4 @@ public class Calculator {
     public double power(double base, double exponent) {
         return Math.pow(base, exponent);
     }
-
-    public double squareRoot(double radicand) {
-        if (radicand < 0.0) {
-            throw new ArithmeticException("the radicand must not be negative.");
-        }
-        return Math.sqrt(radicand);
-    }
 }
