@@ -56,4 +56,25 @@ public class CalculatorTest {
         Calculator calculator = new Calculator();
         assertThrows(ArithmeticException.class, () -> calculator.divide(10, 0));
     }
+    @Test
+    void add_returnEightPointFive_fiveAddThreePointFive() {
+        Calculator calculator = new Calculator();
+
+        double result = calculator.add(5,3.5);
+
+        String txt = calculator.getHistory().get(0);
+        
+        assertEquals("5 + 3.5 = 8.5", txt);
+    }
+    
+    @Test
+    void add_returnFive_twoAddThree() {
+        Calculator calculator = new Calculator();
+        
+        double result = calculator.add(2,3);
+
+        String txt = calculator.getHistory().get(0);
+
+        assertEquals("2 + 3 = 5", txt);
+    }
 }
