@@ -88,4 +88,15 @@ public class CalculatorTest {
 
         assertEquals("10 - 5 = 5", txt);
     }
+
+    @Test
+    void multiply_returnsHundred_whenMultTenAndTen(){
+        Calculator calculator = new Calculator();
+
+        calculator.multiply(10, 10);
+
+        String txt = calculator.getHistory().get(0);
+
+        assertEquals("10 * 10 = 100", txt);
+    }
 }
