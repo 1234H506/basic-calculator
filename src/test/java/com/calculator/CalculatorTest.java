@@ -77,4 +77,15 @@ public class CalculatorTest {
 
         assertEquals("2 + 3 = 5", txt);
     }
+
+    @Test
+    void subtract_ReturnFive_WhenTenSubtractFive() {
+        Calculator calculator = new Calculator();
+
+        calculator.subtract(10, 5);
+
+        String txt = calculator.getHistory().get(0);
+
+        assertEquals("10 - 5 = 5", txt);
+    }
 }
