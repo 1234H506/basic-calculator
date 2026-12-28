@@ -30,7 +30,9 @@ public class Calculator {
     }
 
     public double multiply(double num1, double num2) {
-        return num1 * num2;
+        double result = num1 * num2;
+        history.add(formatNumber(num1)+" * "+formatNumber(num2)+" = "+formatNumber(result));
+        return result;
     }
 
     public double divide(double num1, double num2) {
