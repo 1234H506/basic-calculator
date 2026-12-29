@@ -39,6 +39,8 @@ public class Calculator {
         if (num2 == 0.0) {
             throw new ArithmeticException("division by zero is not allowed.");
         }
-        return num1 / num2;
+        double result = num1 / num2;
+        history.add(formatNumber(num1)+" / "+formatNumber(num2)+" = "+formatNumber(result));
+        return result;
     }
 }
