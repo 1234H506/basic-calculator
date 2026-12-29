@@ -99,4 +99,24 @@ public class CalculatorTest {
 
         assertEquals("10 * 10 = 100", txt);
     }
+
+    @Test
+    void divide_recordsHistory_whenDividingTenByTwo() {
+        Calculator calculator = new Calculator();
+
+        calculator.divide(10,2);
+
+        String txt = calculator.getHistory().get(0);
+
+        assertEquals("10 / 2 = 5", txt);
+    }
+
+    @Test
+    void divide_doesNotRecordHistory_whenDividingByZero() {
+        Calculator calculator = new Calculator();
+
+        assertThrows(ArithmeticException.class, () -> calculator.divide(10, 0));
+
+        assertEquals(0, calculator.getHistory().size());
+    }
 }
