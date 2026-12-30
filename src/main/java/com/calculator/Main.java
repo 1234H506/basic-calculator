@@ -40,10 +40,14 @@ public class Main {
                         break;
                 }
 
-                System.out.println("Do you want to continue? (y/n)");
+                System.out.println("Do you want to continue? (y/n/h)");
                 response = scanner.next().charAt(0);
 
-                if (Character.toLowerCase(response) != 'y') {
+                if (Character.toLowerCase(response) == 'h') {
+                    for (String string : calculator.getHistory()) {
+                        System.out.println(string);
+                    }
+                } else if (Character.toLowerCase(response) != 'y') {
                     continueCalculating = false;
                 }
             } catch (InputMismatchException e) {
