@@ -2,6 +2,7 @@ package com.calculator;
 
 import java.util.Scanner;
 import java.util.InputMismatchException;
+import java.util.Locale;
 
 public class Main {
     public static void main(String[] args) {
@@ -10,6 +11,7 @@ public class Main {
         double num1, num2;
         char operation, response;
         boolean continueCalculating = true;
+        Locale portugal = Locale.of("pt", "PT");
 
         while (continueCalculating) {
             try {
@@ -24,16 +26,16 @@ public class Main {
 
                 switch (operation) {
                     case '+':
-                        System.out.printf("The total amount was %.2f%n", calculator.add(num1, num2));
+                        System.out.printf(portugal, "The total amount was %.2f%n", calculator.add(num1, num2));
                         break;
                     case '-':
-                        System.out.printf("The value of the subtraction was %.2f%n", calculator.subtract(num1, num2));
+                        System.out.printf(portugal, "The value of the subtraction was %.2f%n", calculator.subtract(num1, num2));
                         break;
                     case '/':
-                        System.out.printf("The value of the division was %.2f%n", calculator.divide(num1, num2));
+                        System.out.printf(portugal, "The value of the division was %.2f%n", calculator.divide(num1, num2));
                         break;
                     case '*':
-                        System.out.printf("The result of the multiplication was %.2f%n", calculator.multiply(num1, num2));
+                        System.out.printf(portugal, "The result of the multiplication was %.2f%n", calculator.multiply(num1, num2));
                         break;
                     default:
                         System.err.println("Error: invalid operation.");
