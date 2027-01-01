@@ -17,6 +17,10 @@ public class Calculator {
         }
     }
 
+    public void clearHistory() {
+        history.clear();
+    }
+
     public double add(double num1, double num2) {
         double result = num1 + num2;
         history.add(formatNumber(num1)+" + "+formatNumber(num2)+" = "+formatNumber(result));

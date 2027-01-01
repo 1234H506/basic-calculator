@@ -17,7 +17,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void subtract_returnsFive_whenSubtractTenAndFive(){
+    void subtract_returnsFive_whenSubtractTenAndFive() {
         Calculator calculator = new Calculator();
 
         double result = calculator.subtract(10, 5);
@@ -26,7 +26,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void divide_returnsFive_whendivedeTenAndTwo(){
+    void divide_returnsFive_whendivedeTenAndTwo() {
         Calculator calculator = new Calculator();
 
         double result = calculator.divide(10, 2);
@@ -35,7 +35,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void multiply_returnsTen_whenMultTwoAndFive(){
+    void multiply_returnsTen_whenMultTwoAndFive() {
         Calculator calculator = new Calculator();
 
         double result = calculator.multiply(2, 5);
@@ -51,19 +51,21 @@ public class CalculatorTest {
 
         assertEquals(0.3, result, 0.0001);
     }
+
     @Test
     void divide_throwsArithmeticException_whenDividingByZero() {
         Calculator calculator = new Calculator();
         assertThrows(ArithmeticException.class, () -> calculator.divide(10, 0));
     }
+
     @Test
     void add_returnEightPointFive_fiveAddThreePointFive() {
         Calculator calculator = new Calculator();
 
-        calculator.add(5,3.5);
+        calculator.add(5, 3.5);
 
         String txt = calculator.getHistory().get(0);
-        
+
         assertEquals("5 + 3.5 = 8.5", txt);
     }
 
@@ -71,8 +73,8 @@ public class CalculatorTest {
     void add_returnFive_twoAddThree() {
         Calculator calculator = new Calculator();
 
-        calculator.add(2,3);
-        
+        calculator.add(2, 3);
+
         String txt = calculator.getHistory().get(0);
 
         assertEquals("2 + 3 = 5", txt);
@@ -90,7 +92,7 @@ public class CalculatorTest {
     }
 
     @Test
-    void multiply_returnsHundred_whenMultTenAndTen(){
+    void multiply_returnsHundred_whenMultTenAndTen() {
         Calculator calculator = new Calculator();
 
         calculator.multiply(10, 10);
@@ -104,7 +106,7 @@ public class CalculatorTest {
     void divide_recordsHistory_whenDividingTenByTwo() {
         Calculator calculator = new Calculator();
 
-        calculator.divide(10,2);
+        calculator.divide(10, 2);
 
         String txt = calculator.getHistory().get(0);
 
@@ -116,6 +118,17 @@ public class CalculatorTest {
         Calculator calculator = new Calculator();
 
         assertThrows(ArithmeticException.class, () -> calculator.divide(10, 0));
+
+        assertEquals(0, calculator.getHistory().size());
+    }
+
+    @Test
+    void clearHistory_emptiesHistory_afterOperation() {
+        Calculator calculator = new Calculator();
+
+        calculator.add(5, 2);
+
+        calculator.clearHistory();
 
         assertEquals(0, calculator.getHistory().size());
     }
