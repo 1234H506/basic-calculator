@@ -29,34 +29,47 @@ public class Main {
                         System.out.printf(portugal, "The total amount was %.2f%n", calculator.add(num1, num2));
                         break;
                     case '-':
-                        System.out.printf(portugal, "The value of the subtraction was %.2f%n", calculator.subtract(num1, num2));
+                        System.out.printf(portugal, "The value of the subtraction was %.2f%n",
+                                calculator.subtract(num1, num2));
                         break;
                     case '/':
-                        System.out.printf(portugal, "The value of the division was %.2f%n", calculator.divide(num1, num2));
+                        System.out.printf(portugal, "The value of the division was %.2f%n",
+                                calculator.divide(num1, num2));
                         break;
                     case '*':
-                        System.out.printf(portugal, "The result of the multiplication was %.2f%n", calculator.multiply(num1, num2));
+                        System.out.printf(portugal, "The result of the multiplication was %.2f%n",
+                                calculator.multiply(num1, num2));
                         break;
                     default:
                         System.err.println("Error: invalid operation.");
                         break;
                 }
 
-                System.out.println("Do you want to continue? (y/n/h/c)");
-                response = scanner.next().charAt(0);
+                boolean validResponse = false;
+                while (!validResponse) {
+                    System.out.println("Do you want to continue? (y/n/h/c)");
+                    response = scanner.next().charAt(0);
 
-                if (Character.toLowerCase(response) == 'h') {
-                    for (String string : calculator.getHistory()) {
-                        System.out.println(string);
+                    if (Character.toLowerCase(response) == 'h') {
+                        for (String string : calculator.getHistory()) {
+                            System.out.println(string);
+                        }
+                        validResponse = true;
+                    } else if (Character.toLowerCase(response) == 'y') {
+                        continueCalculating = true;
+                        validResponse = true;
+                    } else if (Character.toLowerCase(response) == 'c') {
+                        calculator.clearHistory();
+                        System.out.println("Notice: History cleared.");
+                        validResponse = true;
+                    } else if (Character.toLowerCase(response) == 'n') {
+                        continueCalculating = false;
+                        validResponse = true;
+                    } else {
+                        System.err.println("Notice: Invalid letter.");
                     }
-                } else if (Character.toLowerCase(response) == 'y') {
-                    continueCalculating = true;
-                } else if (Character.toLowerCase(response) == 'c') {
-                    calculator.clearHistory();
-                    System.out.println("Notice: History cleared.");
-                } else if (Character.toLowerCase(response) == 'n') {
-                    continueCalculating = false;
                 }
+
             } catch (InputMismatchException e) {
                 System.err.println("Error: invalid number.");
                 scanner.next();
