@@ -40,14 +40,19 @@ public class Main {
                         break;
                 }
 
-                System.out.println("Do you want to continue? (y/n/h)");
+                System.out.println("Do you want to continue? (y/n/h/c)");
                 response = scanner.next().charAt(0);
 
                 if (Character.toLowerCase(response) == 'h') {
                     for (String string : calculator.getHistory()) {
                         System.out.println(string);
                     }
-                } else if (Character.toLowerCase(response) != 'y') {
+                } else if (Character.toLowerCase(response) == 'y') {
+                    continueCalculating = true;
+                } else if (Character.toLowerCase(response) == 'c') {
+                    calculator.clearHistory();
+                    System.out.println("Notice: History cleared.");
+                } else if (Character.toLowerCase(response) == 'n') {
                     continueCalculating = false;
                 }
             } catch (InputMismatchException e) {
